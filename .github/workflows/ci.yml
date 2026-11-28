@@ -22,7 +22,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run npm audit --audit-level=high
+      - run: npm audit --audit-level=high
 
   integration:
     if: github.event_name == 'pull_request'
