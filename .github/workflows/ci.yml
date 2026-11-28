@@ -59,12 +59,13 @@ jobs:
       - name: Construire l'image
         run: docker build -t atelier-app:${{ github.sha }} .
       - name: Scanner l'image avec Trivy
-        run: >
-          docker run --rm
-          -v /var/run/docker.sock:/var/run/docker.sock
-          aquasec/trivy:latest image
-          --db-repository public.ecr.aws/aquasecurity/trivy-db
-          --exit-code 1
-          --severity HIGH,CRITICAL
-          --ignore-unfixed
-          atelier-app:${{ github.sha }}
+        run: |
+          sudo chmod 666 /var/run/docker.sock
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --db-repository public.ecr.aws/aquasecurity/trivy-db \
+            --exit-code 1 \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            atelier-app:${{ github.sha }}
